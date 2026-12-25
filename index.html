@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لنيجار، من تيتو ❤</title>
+<meta property="og:title" content="لنيجار، من تيتو ❤">
+<meta property="og:description" content="حكايتنا بدأت يوم 13/7/2026.. وكل يوم هختارك من أول وجديد">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tajawal,sans-serif;background:radial-gradient(ellipse at 50% 0,#8a1c38,#2a040f 75%) fixed;color:#fff4ec;text-align:center;min-height:100vh;overflow-x:hidden;line-height:1.8}
+h1,h2{font-family:'Aref Ruqaa',serif;color:#f6d594;text-shadow:0 0 24px #f6d59466}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+.scene{max-width:440px;margin:auto;padding:28px 20px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px}
+[hidden]{display:none!important}
+input,button{font:inherit;border-radius:40px;border:1px solid #f6d594;padding:12px 28px}
+input{background:#ffffff14;color:#fff;text-align:center;width:240px}
+button{cursor:pointer;background:linear-gradient(#ffe7b0,#d9a64e);color:#3d0815;font-weight:700}
+.env{width:220px;height:140px;background:#a31f3f;position:relative;border-radius:8px;box-shadow:0 20px 50px #0008;perspective:600px;margin:50px 0 10px}
+.env .flap{position:absolute;inset:0 0 auto;height:80px;background:#c02a4e;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:.7s;z-index:2}
+.env .seal{position:absolute;top:52px;left:85px;width:50px;height:50px;border-radius:50%;background:#e8b85c;z-index:3;display:grid;place-items:center;font-size:1.5rem;transition:.3s}
+.env .card{position:absolute;inset:12px;background:#fff4ec;border-radius:4px;transition:.8s .5s}
+.env.go .flap{transform:rotateX(180deg);z-index:0}.env.go .seal{opacity:0}.env.go .card{transform:translateY(-70px)}
+.shake{animation:s .3s 2}@keyframes s{25%{translate:8px}75%{translate:-8px}}
+.tree{position:relative;width:min(340px,100%);aspect-ratio:3/4}
+.tree svg{width:100%;height:100%;filter:drop-shadow(0 16px 24px #0009)}
+.music-card{width:min(340px,100%);padding:22px 18px 20px;border:1px solid #f6d59499;border-radius:24px;background:linear-gradient(145deg,#fff4ec1c,#3d081555);box-shadow:0 16px 40px #0005}
+.music-card h2{font-size:1.7rem;margin-bottom:4px}
+.music-card p{margin:4px 0 14px}
+.record-stage{height:190px;display:grid;place-items:center;position:relative;overflow:hidden}
+.record{width:170px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#171216 0 2px,#30272c 3px 4px,#171216 5px 7px);box-shadow:0 10px 26px #0009;position:relative}
+.record:before{content:"";position:absolute;inset:12px;border:1px solid #ffffff1c;border-radius:50%}
+.record.playing{animation:spin 3s linear infinite}
+.record-label{width:62px;height:62px;border:3px solid #f6d594;border-radius:50%;background:radial-gradient(circle,#e9bd69,#a31f3f 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff4ec;font-size:1.25rem;line-height:1.15}
+.record-label span{font-size:.58rem;font-weight:700}
+.tonearm{position:absolute;top:22px;right:calc(50% - 105px);width:12px;height:108px;border-radius:10px;background:linear-gradient(90deg,#b8862f,#fff0bf,#8b6428);transform:rotate(-28deg);transform-origin:top center;transition:transform .5s;box-shadow:0 2px 6px #0007}
+.tonearm:after{content:"";position:absolute;bottom:-2px;left:-3px;width:18px;height:24px;border-radius:4px;background:#e9bd69}
+.record.playing~.tonearm{transform:rotate(-12deg)}
+@keyframes spin{to{rotate:360deg}}
+.music-card button{min-width:190px}
+.music-card #music-status{font-size:.9rem;min-height:1.8em;margin:8px 0 0}
+.orn{position:absolute;width:66px;height:66px;padding:0;font-size:1.8rem;translate:-50% -50%;background:radial-gradient(circle at 35% 30%,#ff8aa0,#a3122f);box-shadow:0 0 18px #f6d594aa;animation:sw 2.4s ease-in-out infinite alternate}
+.orn.seen{filter:saturate(.4) brightness(.8);animation:none}
+@keyframes sw{from{rotate:-8deg}to{rotate:8deg;scale:1.08}}
+#star{top:8%;left:50%;background:none;border:0;box-shadow:none;font-size:3rem}
+#star:disabled{opacity:.25;cursor:default}
+dialog{margin:auto;width:min(400px,92vw);max-height:85vh;border:3px double #b8862f;border-radius:18px;background:#fff4ec;color:#5a0e22;padding:24px 18px;text-align:center}
+dialog::backdrop{background:#14020799;backdrop-filter:blur(6px)}
+dialog[open]{animation:pop .4s}@keyframes pop{from{scale:.6;opacity:0}}
+dialog h2{color:#8a1c38;text-shadow:none;margin-bottom:12px}
+#bb{max-height:65vh;overflow-y:auto;overscroll-behavior:contain;padding:0 4px}
+.letter{max-height:calc(85vh - 180px);overflow-y:auto;overscroll-behavior:contain;padding:0 5px;text-align:right}
+.letter p{font-size:1.05rem;line-height:2.1;margin-bottom:1rem}
+dialog p{white-space:pre-line;font-size:1.15rem}
+dialog button{margin-top:18px}
+figure{background:#fff;padding:10px 10px 6px;margin:0 8px 22px;box-shadow:0 8px 20px #0004;rotate:-2deg;border-radius:4px}
+figure:nth-child(even){rotate:2deg}
+figure figcaption{color:#5a0e22;padding-top:5px;font-weight:700}
+figure img,video{width:100%;display:block}figure img{max-height:52vh;object-fit:contain;background:#fff}dialog video{max-height:60vh;background:#180710}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}canvas{display:none}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<section class="scene" id="lock">
+  <div class="env" id="env"><div class="card"></div><div class="flap"></div><div class="seal">❤</div></div>
+  <h1>جواب مخصوص لنيجار ❤️</h1>
+  <p>من تيتو، بكل الحب اللي في قلبي.. اكتبي كلمة السر عشان الختم يتفك</p>
+  <input id="pass" type="password" aria-label="كلمة السر">
+  <button id="open">افتحي الجواب</button>
+  <p id="err" role="alert"></p>
+</section>
+<section class="scene" id="home" hidden>
+  <h1>لنيجار، نونه العسل ❤️</h1>
+  <p>من كوتي بتاعك.. هدية صغيرة لحكايتنا الكبيرة</p>
+  <p id="hint">كل كورة فيها هدية. افتحيهم كلهم والنجمة هتنور ✨</p>
+  <div class="tree" id="tree">
+    <svg viewBox="0 0 300 400" aria-hidden="true">
+      <rect x="130" y="340" width="40" height="50" fill="#6b3a1e"/>
+      <path fill="#14553a" d="M150 40 225 145H190L255 245H210L285 350H15L90 245H45L110 145H75Z"/>
+      <path fill="none" stroke="#f6d594" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 18" d="M100 135Q160 165 205 135M70 235Q160 280 235 235M40 335Q160 385 262 335"/>
+    </svg>
+    <button class="orn" id="star" disabled aria-label="الرسالة السرية">⭐</button>
+  </div>
+  <section class="music-card" aria-label="مشغل أغنيتنا">
+    <h2>أغنيتنا ❤️</h2>
+    <p>كل ما الأغنية تشتغل، افتكري إن قلبي بيختارك كل يوم 🎶</p>
+    <div class="record-stage" aria-hidden="true">
+      <div class="record" id="record"><div class="record-label">❤<span>نيجار &amp; تيتو</span></div></div>
+      <div class="tonearm"></div>
+    </div>
+    <audio id="song" src="song.mp3" loop></audio>
+    <button id="music" aria-pressed="false">▶️ شغّلي أغنيتنا</button>
+    <p id="music-status" role="status" aria-live="polite">حطي ملف song.mp3 جنب الصفحة عشان نسمعها سوا 🎵</p>
+  </section>
+</section>
+<dialog id="box"><h2 id="bt"></h2><div id="bb"></div><button id="close">ارجعي للشجرة</button></dialog>
+<script>
+// ===== عدّل من هنا =====
+const CONFIG = {
+  password: "love",
+  letter: [
+    "نيجار، حبيبتي ونور عيني، ونونه العسل بتاعتي ❤️🥹",
+    "عارفة؟ أنا ساعات كتير ببقى عايز أقولك كلام كتير أوي، بس بحس إن مفيش كلام في الدنيا ممكن يوصفلك إنتي بالنسبالي إيه، ولا يوصف قد إيه أنا بحبك وقد إيه وجودك في حياتي فارق معايا. يمكن الكلام مش هيقدر يوصل كل اللي جوايا، بس أنا هحاول أقولك شوية من اللي قلبي عايز يقولهولك.",
+    "من يوم ما دخلتي حياتي وأنا بقيت بشوف حاجات كتير بشكل مختلف، بقيت بستنى كلامك، وبستنى أشوف رسالتك، وبفرح من أقل حاجة منك، حتى لو كلمة بسيطة أو ضحكة أو هزار ملوش أي معنى عند حد غيرنا. إنتي بقيتي من تفاصيل يومي اللي مستحيل أحب أستغنى عنها، وبقيت بحس إن اليوم ناقص لو متكلمتش معاكي أو مطمنتش عليكي.",
+    "أنا بحبك بكل حالاتك، بحبك وإنتي فرحانة وبتضحكي، وبحبك وإنتي مدايقة ومش طايقة حد، وبحب دلعك وعنادك وطريقتك وكلامك، وبحب حتى التفاصيل الصغيرة اللي يمكن إنتي متاخديش بالك منها، بس أنا واخد بالي منها وبحبها. بحب شخصيتك، وبحب إنك إنتي بالذات اللي قدرتي تاخدي المكانة دي جوا قلبي.",
+    "عايزك تعرفي إنك مش مجرد حد موجود في حياتي وخلاص، إنتي حد أنا بختاره كل يوم، وبحب أختاره كل يوم، ومهما قابلت ناس ومهما شفت حاجات حلوة، هيفضل ليكي مكان محدش يقدر ياخده. أنا مش بدور على حد أحسن منك، أنا كل اللي عايزه إننا نفضل نحاول ونفهم بعض ونكبر سوا ونعدي أي حاجة ممكن تقابلنا.",
+    "ونفسي لما تكوني تعبانة أو زعلانة تلاقيني أول حد تحبي تحكيله، ولما تكوني مبسوطة أكون أول حد تحبي تشاركيه فرحتك. نفسي أكون أمان ليكي، مش مصدر تعب ليكي، وأكون الشخص اللي مهما الدنيا تضايقك تحسي إنك تقدري ترجعي له وتطمني.",
+    "ومش هقولك إننا عمرنا ما هنختلف أو إن كل أيامنا هتبقى وردي، أكيد هييجي وقت نزعل من بعض ونختلف وممكن نتضايق، بس اللي أنا متأكد منه إني مش عايز أسيب إيدك لمجرد إن يومنا مش حلو. أنا عايزنا نتعلم نفهم بعض، ونصالح بعض، ونفضل متمسكين ببعض، لأن بالنسبالي الحب مش بس كلام حلو بيتقال، الحب إننا نفضل موجودين لبعض حتى في الأيام الصعبة.",
+    "عارفة أكتر حاجة بتمناها؟ إني أشوفك دايماً مبسوطة، أشوف ضحكتك اللي بحبها، وأكون سبب في إن قلبك يبقى مرتاح. نفسي أحققلك كل حاجة نفسك فيها، وأكون جنبك في كل خطوة، وأشوفك بتنجحي وبتحققي أحلامك، وأفضل فخور بيكي وبكل حاجة بتعمليها.",
+    "أنا بحب فكرة إن لينا حكاية خاصة بينا، حكاية بدأت بتاريخ 13/7/2026، وبتمنى إنها متكونش مجرد ذكرى حلوة نفتكرها، لكن تكون بداية لعمر طويل من الحب والذكريات والمواقف والضحك والهزار وكل حاجة حلوة نعيشها سوا.",
+    "ويمكن مش كل يوم هعرف أقولك بحبك ألف مرة، بس عايزك تبقي متأكدة إنك في بالي حتى وأنا مش بتكلم، وإن ليكي في قلبي مكان كبير أوي، وإن وجودك نعمة أنا ممتن ليها.",
+    "وفي الآخر، عايز أقولك إنك حبيبتي وصاحبتي وأجمل حاجة في أيامي، وإن مهما كتبت ومهما قلت مش هقدر أوفيكي حقك من الحب اللي جوايا.",
+    "بحبك يا نيجار، يا نونه العسل، يا أجمل بنت اختارها قلبي. ويا رب أفضل دايماً تيتو اللي بتحبيه، وأفضل أشوف نفسي في عينيكي زي ما إنتي أجمل حاجة في عيني.",
+    "بحبك النهارده، وهحبك بكرة، وكل يوم هختارك من أول وجديد. ❤️",
+    "من كوتي بتاعك،\nتيتو ❤️🫂"
+  ],
+  captions: [
+    "اسمك منوّر حكايتنا ❤️",
+    "إيدك في إيدي",
+    "كل خطوة وإنتي معايا",
+    "كل يوم جنبك ذكرى حلوة",
+    "ضحكتنا اللي بحبها",
+    "حتى هزارنا بحبه",
+    "إنتي وأنا.. أحلى حكاية",
+    "صورة جديدة لينا ❤️"
+  ],
+  photos: [
+    "WhatsApp Image 2026-12-25 at 2.59.24 PM.jpeg",
+    "WhatsApp Image 2026-12-25 at 2.58.27 PM.jpeg",
+    "WhatsApp Image 2026-12-25 at 2.58.26 PM.jpeg",
+    "WhatsApp Image 2026-12-25 at 2.58.26 PM (1).jpeg",
+    "WhatsApp Image 2026-12-25 at 2.58.26 PM (2).jpeg",
+    "WhatsApp Image 2026-12-25 at 2.58.26 PM (3).jpeg",
+    "WhatsApp Image 2026-12-25 at 2.58.26 PM (4).jpeg",
+    "WhatsApp Image 2026-12-25 at 3.16.33 PM.jpeg"
+  ],
+  reasons: ["ضحكتك بتظبط يومي", "بتسمعيني حتى وأنا برغي", "معاكي الأيام العادية حلوة"],
+  secret: "مش محتاج كريسماس عشان أقولها..\nبحبك ❤"
+};
+const $ = id => document.getElementById(id), seen = new Set();
+const GIFTS = [
+  ["💌","جوابي ليكي",50,27,() => `<div class="letter">${CONFIG.letter.map(paragraph => `<p>${paragraph}</p>`).join("")}</div>`],
+  ["📸","صورنا",34,47,() => CONFIG.captions.map((c,i) => `<figure><img src="${encodeURI(CONFIG.photos[i])}" alt="${c}"><figcaption>${c}</figcaption></figure>`).join("")],
+  ["🎬","أحلى فيديو",66,59,() => `<video src="${encodeURI("WhatsApp Video 2026-12-25 at 3.16.51 PM.mp4")}" controls playsinline preload="metadata"></video>`],
+  ["💝","ليه بحبك",39,75,() => `<p>${CONFIG.reasons.join("\n\n")}</p>`]
+];
+function show(title, html){ $("bt").textContent = title; $("bb").innerHTML = html; $("box").showModal(); }
+GIFTS.forEach(([icon,title,x,y,body], i) => {
+  const b = document.createElement("button");
+  b.className = "orn"; b.textContent = icon; b.ariaLabel = title;
+  b.style.cssText = `left:${x}%;top:${y}%;animation-delay:-${i*.6}s`;
+  b.onclick = () => {
+    if (i === 2) $("song").pause();
+    show(title, body()); b.classList.add("seen"); seen.add(i);
+    if (seen.size === GIFTS.length) { $("star").disabled = false; $("hint").textContent = "النجمة نورت.. دوسي عليها ⭐"; }
+  };
+  $("tree").append(b);
+});
+$("star").onclick = () => { show("السر", `<p>${CONFIG.secret}</p>`); burst = 90; };
+$("close").onclick = () => $("box").close();
+$("box").onclose = () => $("bb").innerHTML = "";
+function playSong(){
+  $("song").play().catch(() => {
+    $("music-status").textContent = "ضيفي ملف song.mp3 جنب index.html عشان الأغنية تشتغل ❤️";
+  });
+}
+$("song").onplay = () => {
+  $("record").classList.add("playing");
+  $("music").textContent = "⏸️ وقفي الأغنية";
+  $("music").setAttribute("aria-pressed","true");
+  $("music-status").textContent = "الأغنية شغالة.. والقلوب ليكي ❤️";
+  burst = 120;
+};
+$("song").onpause = () => {
+  $("record").classList.remove("playing");
+  $("music").textContent = "▶️ شغّلي أغنيتنا";
+  $("music").setAttribute("aria-pressed","false");
+  $("music-status").textContent = "كل ما الأغنية تشتغل، افتكري إن قلبي بيختارك كل يوم ❤️";
+};
+$("song").onerror = () => {
+  $("music-status").textContent = "ضيفي ملف song.mp3 جنب index.html عشان الأغنية تشتغل ❤️";
+};
+$("music").onclick = () => $("song").paused ? playSong() : $("song").pause();
+function unlock(){
+  if ($("pass").value.trim().toLowerCase() !== CONFIG.password) {
+    $("err").textContent = "مش هي دي، جرّبي تاني";
+    $("env").classList.remove("shake"); void $("env").offsetWidth; $("env").classList.add("shake"); return;
+  }
+  $("open").disabled = true; $("env").classList.add("go");
+  burst = 150;
+  playSong();
+  setTimeout(() => { $("lock").hidden = true; $("home").hidden = false; scrollTo(0,0); }, 1700);
+}
+$("open").onclick = unlock;
+$("pass").onkeydown = e => { if (e.key === "Enter") unlock(); };
+// تلج وقلوب
+const c = $("sky"), g = c.getContext("2d"); let burst = 0;
+const fit = () => { c.width = innerWidth; c.height = innerHeight; }; fit(); onresize = fit;
+const flakes = Array.from({length:90}, () => ({x:Math.random(), y:Math.random(), r:1+Math.random()*2.5, v:.0007+Math.random()*.0015}));
+(function draw(t){
+  g.clearRect(0,0,c.width,c.height); g.fillStyle = "#fffc";
+  for (const f of flakes) {
+    f.y = (f.y + f.v) % 1;
+    g.beginPath(); g.arc(f.x*c.width + Math.sin(t/900 + f.r*9)*14, f.y*c.height, f.r, 0, 7); g.fill();
+  }
+  if (burst > 0) burst--;
+  g.font = "24px serif";
+  for (let i = 0; i < burst/3; i++) g.fillText("❤️", Math.random()*c.width, Math.random()*c.height);
+  requestAnimationFrame(draw);
+})(0);
+</script>
+</body>
+</html>
