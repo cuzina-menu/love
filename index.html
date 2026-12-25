@@ -90,9 +90,9 @@ figure img,video{width:100%;display:block}figure img{max-height:52vh;object-fit:
       <div class="record" id="record"><div class="record-label">❤<span>نيجار &amp; تيتو</span></div></div>
       <div class="tonearm"></div>
     </div>
-    <audio id="song" src="song.mp3" loop></audio>
+    <audio id="song" loop><source src="WhatsApp Audio 2026-12-25 at 3.03.42 PM.mp4" type="audio/mp4"></audio>
     <button id="music" aria-pressed="false">▶️ شغّلي أغنيتنا</button>
-    <p id="music-status" role="status" aria-live="polite">حطي ملف song.mp3 جنب الصفحة عشان نسمعها سوا 🎵</p>
+    <p id="music-status" role="status" aria-live="polite">حطي ملف الأغنية جنب الصفحة عشان نسمعها سوا 🎵</p>
   </section>
 </section>
 <dialog id="box"><h2 id="bt"></h2><div id="bb"></div><button id="close">ارجعي للشجرة</button></dialog>
@@ -163,7 +163,7 @@ $("close").onclick = () => $("box").close();
 $("box").onclose = () => $("bb").innerHTML = "";
 function playSong(){
   $("song").play().catch(() => {
-    $("music-status").textContent = "ضيفي ملف song.mp3 جنب index.html عشان الأغنية تشتغل ❤️";
+    $("music-status").textContent = "اتأكدي إن ملف الأغنية مرفوع جنب index.html ❤️";
   });
 }
 $("song").onplay = () => {
@@ -180,7 +180,7 @@ $("song").onpause = () => {
   $("music-status").textContent = "كل ما الأغنية تشتغل، افتكري إن قلبي بيختارك كل يوم ❤️";
 };
 $("song").onerror = () => {
-  $("music-status").textContent = "ضيفي ملف song.mp3 جنب index.html عشان الأغنية تشتغل ❤️";
+  $("music-status").textContent = "اتأكدي إن ملف الأغنية مرفوع جنب index.html ❤️";
 };
 $("music").onclick = () => $("song").paused ? playSong() : $("song").pause();
 function unlock(){
